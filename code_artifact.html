@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פורטל ודשבורד: עומדים יחד נגד גזענות ואלימות</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        },
+                        accent: {
+                            50: '#f0fdf4',
+                            600: '#16a34a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* עיצוב גלילה חלקה */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* אפקט זכוכית עדין */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+        }
+        /* הסתרת פס גלילה באזור סינון קטגוריות במובייל */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar / Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold leading-tight">מאגר העמדות נגד גזענות ואלימות</h1>
+                    <p class="text-xs text-slate-400">ריכוז הצהרות, מכתבים ויוזמות של ארגונים וגופים בישראל | דצמבר 2026</p>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative w-full sm:w-72 md:w-80">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="חיפוש ארגון, ציטוט או קטגוריה..."
+                    class="w-full bg-slate-800/90 border border-slate-700 text-white placeholder-slate-400 text-sm rounded-xl pr-10 pl-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+        <!-- Hero / Summary Stats Banner -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="building-2" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-slate-900" id="statTotalOrgs">8</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium">גופים וארגונים מרכזיים</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-slate-900">5</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium">מגזרים וקטגוריות</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-slate-900">23.12</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium">עצרות מחאה של הר"י</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="link" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="text-2xl font-extrabold text-slate-900">4</div>
+                    <div class="text-xs sm:text-sm text-slate-500 font-medium">קישורים ומקורות חיצוניים</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View Switcher & Category Filter Bar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0" id="categoryFilters">
+                <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm">
+                    הכל
+                </button>
+                <button data-category="health" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🏥 מערכת הבריאות
+                </button>
+                <button data-category="local" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🏛️ שלטון מקומי ואזורי
+                </button>
+                <button data-category="education" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🎓 חינוך ואקדמיה
+                </button>
+                <button data-category="business" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    💼 המגזר העסקי
+                </button>
+                <button data-category="society" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🌿 חברה וסביבה
+                </button>
+            </div>
+
+            <!-- View Tabs (Cards / Timeline) -->
+            <div class="bg-slate-200/70 p-1 rounded-xl inline-flex shrink-0 self-start md:self-auto">
+                <button id="tabCards" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    כרטיסיות
+                </button>
+                <button id="tabTimeline" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="git-commit-vertical" class="w-4 h-4"></i>
+                    ציר זמן
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 1: Organizations Cards Grid -->
+        <section id="cardsView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <!-- Cards will be injected dynamically by JS -->
+        </section>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300 mb-12">
+            <i data-lucide="search-x" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-700">לא נמצאו תוצאות</h3>
+            <p class="text-sm text-slate-500 mt-1">נסו לחפש מילת מפתח אחרת או לבחור קטגוריה שונה.</p>
+            <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-xl hover:bg-indigo-700 transition">
+                נקה סינונים
+            </button>
+        </div>
+
+        <!-- VIEW 2: Timeline View (Hidden by default) -->
+        <section id="timelineView" class="hidden mb-12">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+                <h2 class="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-5 h-5 text-indigo-600"></i>
+                    ציר זמן של ההצהרות והאירועים (דצמבר 2026)
+                </h2>
+                <div class="relative border-r-2 border-indigo-200 mr-3 sm:mr-4 space-y-8" id="timelineContainer">
+                    <!-- Timeline items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- External Links & Sources Section -->
+        <section class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold flex items-center gap-2">
+                        <i data-lucide="external-link" class="w-5 h-5 text-emerald-400"></i>
+                        מקורות מידע וקישורים נוספים
+                    </h2>
+                    <p class="text-sm text-slate-300 mt-1">פוסטים, ציוצים וכתבות רלוונטיות מהרשתות החברתיות והתקשורת</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://x.com/ron_huldai/status/2133614064177647665?s=48" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300">X (טוויטר)</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">רון חולדאי</h3>
+                        <p class="text-xs text-slate-300 mt-1">התייחסות ראש עיריית תל אביב-יפו</p>
+                    </div>
+                </a>
+
+                <a href="https://x.com/elad_man/status/2132129529799778579?s=46" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300">X (טוויטר)</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">אלעד מן</h3>
+                        <p class="text-xs text-slate-300 mt-1">ציוץ ותיעוד בנושא המאבק בגזענות</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/Ima.org/posts/pfbid0FMxs6BU3j8jWvmG2DaaKRMx1hfEAF6A4bxufcMxwsTRnkerVCw5g5buA39HNWZjrl" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">ההסתדרות הרפואית (הר"י)</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט רשמי על עצרות המחאה והתמיכה</p>
+                    </div>
+                </a>
+
+                <a href="https://www.haaretz.co.il/news/education/2026-12-20/ty-article/.premium/000001a2-90a9-dbce-a3e2-f3ed19700000?gift=7f87ad358e6b48f4bee82e872ac31d02" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">עיתונות | הארץ</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">סיקור מערכת החינוך</h3>
+                        <p class="text-xs text-slate-300 mt-1">כתבה מיום 20.12.2026 (קישור מתנה)</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <p>© 2026 דשבורד מעקב הצהרות וגילויי דעת נגד גזענות ואלימות</p>
+            <p class="text-xs text-slate-400">החומרים מבוססים על מסמכים רשמיים, פרסומים וכרזות שצורפו למאגר</p>
+        </div>
+    </footer>
+
+    <!-- Details Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 relative animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeModal()" class="absolute left-5 top-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modalContent">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // מאגר הנתונים המלא המבוסס על כל המסמכים והתמונות שצורפו
+        const organizationsData = [
+            {
+                id: 'ima',
+                name: 'ההסתדרות הרפואית בישראל (הר"י)',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: '21 בדצמבר 2026',
+                eventDate: '23 בדצמבר 2026 (12:00–13:00)',
+                status: 'עצרות מחאה מתוכננות',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'בעקבות גל האלימות והגזענות כנגד רופאות ורופאים מהחברה הערבית, החליטה מזכירות הר"י על עצירת עבודה לשעה וקיום עצרות מחאה ותמיכה בבתי החולים ובמרפאות הקהילה.',
+                quote: 'לא נאפשר לגל האלימות והגזענות לחדור למערכת שמהווה סמל לדו-קיום. רופאים לא יכולים לחשוש לחייהם בצאתם מהמרפאה.',
+                signers: 'פרופ\' ציון חגי, יו"ר ההסתדרות הרפואית בישראל',
+                documentInfo: 'מכתב רשמי סימוכין 072-2026 + ציוץ של פרופ\' ציון חגי (@HagayProf)',
+                details: 'במהלך העצרות ביום רביעי (23.12.26, 12:00–13:00) בתי החולים יפעלו במתכונת מצומצמת. יבוצעו כרגיל: ניתוחים דחופים ואונקולוגיים, רפואת חירום, חדרי מיון, מכונים אונקולוגיים, דיאליזה, חדרי לידה ופגיות, גסטרו דחוף, סקירת מערכות מאוחרת, IVF ואשפוזי יום. יו"ר הר"י הודיע כי יגיע גם לעצרת בקפלן.',
+                link: 'https://www.facebook.com/Ima.org/posts/pfbid0FMxs6BU3j8jWvmG2DaaKRMx1hfEAF6A4bxufcMxwsTRnkerVCw5g5buA39HNWZjrl',
+                linkLabel: 'לפוסט הרשמי בפייסבוק'
+            },
+            {
+                id: 'sheba',
+                name: 'המרכז הרפואי שיבא',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: '21 בדצמבר 2026',
+                eventDate: '21 בדצמבר 2026 (17:30)',
+                status: 'כינוס חירום התקיים',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'כינוס חירום של ראשי מערכת הבריאות והאקדמיה בישראל במרכז הכנסים בשיבא, לגיבוש דרכי פעולה משותפות ומעשיות להתמודדות עם גילויי הגזענות.',
+                quote: 'לא עומדים מנגד, מתייצבים נגד הגזענות ולמען החיים המשותפים.',
+                signers: 'הנהלת המרכז הרפואי שיבא',
+                documentInfo: 'כרזת הזמנה לכינוס חירום',
+                details: 'השותפות בין יהודים לערבים היא חלק בלתי נפרד ממורשתו של שיבא, מזהותו ומעשייתו היומיומית. הכינוס נערך במטרה להשמיע קול ברור ובלתי מתפשר נגד הגזענות ולחזק את הערבות ההדדית והאמון בחברה הישראלית.',
+                link: null
+            },
+            {
+                id: 'local_gov',
+                name: 'מרכז השלטון המקומי, האזורי ופורום ה-15',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: '17 בדצמבר 2026',
+                eventDate: null,
+                status: 'מכתב רשמי לדרג המדיני',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'גינוי תקיף של אירועי האלימות והגזענות כלפי הציבור הערבי בישראל, ודרישה מראש הממשלה, השר לביטחון פנים ומפכ"ל המשטרה לפעולה נחושה ומיידית.',
+                quote: 'ראשי הרשויות המקומיות, יהודים וערבים כאחד, מחויבים לחיים משותפים, לכבוד הדדי ולביטחונם של כלל התושבים.',
+                signers: 'חיים ביבס (יו"ר מרכז השלטון המקומי), שי חג\'ג\' (יו"ר מרכז השלטון האזורי) ופורום ה-15',
+                documentInfo: 'מכתב סימוכין 363699 מיום 17.12.2026',
+                details: 'המכתב מוען לרה"מ חה"כ גדי איזנקוט, לשר לביטחון פנים חה"כ יאיר גולן ולמפכ"ל המשטרה רב ניצב דני לוי. הוא דורש ממשטרת ישראל לעצור את המעורבים, למצות עמם את הדין ולהשיב את הביטחון לתושבים.',
+                link: null
+            },
+            {
+                id: 'emek_yizrael',
+                name: 'מועצה אזורית עמק יזרעאל',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: '17 בדצמבר 2026',
+                eventDate: null,
+                status: 'גילוי דעת רשמי',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'קריאה ברורה נגד גזענות, הסתה ואלימות. המועצה מדגישה את מחויבותה לשכנות טובה, כבוד הדדי ושוויון זכויות מלא.',
+                quote: 'גזענות, הסתה ואלימות הן קו אדום שאסור לעולם לחצותו. "וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ".',
+                signers: 'שלומית שיחור רייכמן (ראשת המועצה) וחברות וחברי מליאת המועצה',
+                documentInfo: 'גילוי דעת רשמי מיום 17.12.2026',
+                details: 'עמק יזרעאל מהווה מודל לחיים משותפים הנשענים על שכנות טובה, כבוד הדדי ואמון בין קהילות יהודיות וערביות. השותפות ניכרת בקשרים בין הקהילות ובעבודה המשותפת של ראשי הרשויות באזור.',
+                link: null
+            },
+            {
+                id: 'bar_ilan',
+                name: 'אוניברסיטת בר-אילן',
+                category: 'education',
+                categoryLabel: 'חינוך ואקדמיה',
+                categoryBadgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+                date: '17 בדצמבר 2026',
+                eventDate: null,
+                status: 'איגרת תלת-לשונית',
+                statusClass: 'bg-purple-100 text-purple-800',
+                summary: 'איגרת לסטודנטים ולסגל בעברית, ערבית ואנגלית המבהירה כי הקמפוס יישאר בית בטוח לכולם, יהודים וערבים כאחד.',
+                quote: 'כבוד האדם הוא ערך יסוד המחייב את כולנו, גם בעת מחלוקת: "חביב אדם שנברא בצלם" (אבות ג, יד).',
+                signers: 'הנהלת אוניברסיטת בר-אילן',
+                documentInfo: 'מכתב רשמי מיום 17.12.2026 (עברית, ערבית, אנגלית)',
+                details: 'הנהלת האוניברסיטה מדגישה כי לצד זכות המחאה הדמוקרטית, אין ולא יכול להיות מקום לגזענות, הסתה או אלימות כלפי אדם בשל לאומו, דתו או מוצאו, והיא עומדת לרשות כל מי שחווה פחד, מצוקה או פגיעה.',
+                link: null
+            },
+            {
+                id: 'teachers_union',
+                name: 'ארגון המורים (על-יסודי)',
+                category: 'education',
+                categoryLabel: 'חינוך ואקדמיה',
+                categoryBadgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+                date: '21 בדצמבר 2026',
+                eventDate: null,
+                status: 'איגרת עדכון אישית',
+                statusClass: 'bg-purple-100 text-purple-800',
+                summary: 'התנגדות מוחלטת לכל אלימות, רדיפה וקיפוח כלפי אזרחים ערבים ומורים ערבים בבתי הספר. דרישה לעצור לאלתר פגיעה במיעוטים.',
+                quote: 'אדם הוא אדם. יש לנהוג לפי האמרה "מה ששנוא עליך אל תעשה לזולתך".',
+                signers: 'רן ארז, יו"ר ההנהלה',
+                documentInfo: 'פניה אישית - איגרת עדכון מיום 21.12.2026',
+                details: 'האיגרת מתייחסת להיסטוריה של רדיפת היהודים כמיעוט ומבהירה כי האוכלוסייה הערבית תורמת לכלכלה ולחברה כרופאים, אחיות, מורים ונהגים. ארגון המורים מאגד מורים יהודים, ערבים, דרוזים, צ\'רקסים ונוצרים ומחויב לשוויון מלא.',
+                link: null
+            },
+            {
+                id: 'business_forum',
+                name: 'פורום העסקים',
+                category: 'business',
+                categoryLabel: 'המגזר העסקי',
+                categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'קמפיין ומודעה בעיתון',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'מודעה כפולה בעיתונות עליה חתומות עשרות חברות מובילות במשק תחת הכותרת: "אנחנו במבחן לאומי!".',
+                quote: 'נדרשת מאיתנו דוגמה אישית, מתינות, שוויון ושותפות ללא הבדל דת, גזע או לאום.',
+                signers: 'עשרות חברות מובילות (Deloitte, PwC, KPMG, BDO, פוקס גרופ, צים, ביג, ועוד)',
+                documentInfo: 'צילום מודעה כפולה מהעיתון',
+                details: 'פורום העסקים של ישראל קורא לכלל המנהיגים והאזרחים לעמוד על קרקע מוצקה של שפיות, סובלנות ושוויון ולא לתת יד להסתה, גזענות ואלימות.',
+                link: null
+            },
+            {
+                id: 'spni',
+                name: 'החברה להגנת הטבע',
+                category: 'society',
+                categoryLabel: 'חברה וסביבה',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'קמפיין הסברה דו-לשוני',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'כרזת מחאה ותמיכה גרפית דו-לשונית המגנה גזענות ומקדמת ערכים של חיים משותפים.',
+                quote: 'גזענות זה לא בטבע שלנו / العنصرية ليست من طبيعتنا',
+                signers: 'החברה להגנת הטבע',
+                documentInfo: 'כרזה גרפית רשמית (עברית וערבית)',
+                details: 'המסר הופץ במדיה החברתית על רקע ירוק המזוהה עם החברה להגנת הטבע, במטרה להביע עמדה ברורה וערכית נגד גזענות בחברה הישראלית.',
+                link: null
+            }
+        ];
+
+        // נתוני ציר הזמן (מסודרים כרונולוגית)
+        const timelineData = [
+            {
+                date: '17 בדצמבר 2026',
+                items: [
+                    { org: 'מרכז השלטון המקומי, האזורי ופורום ה-15', desc: 'מכתב משותף לראש הממשלה, השר לבט"פ ומפכ"ל המשטרה בגינוי האלימות והגזענות.', badge: 'שלטון מקומי' },
+                    { org: 'מועצה אזורית עמק יזרעאל', desc: 'פרסום גילוי דעת רשמי בקריאה ברורה נגד גזענות, הסתה ואלימות.', badge: 'שלטון אזורי' },
+                    { org: 'אוניברסיטת בר-אילן', desc: 'מכתב תלת-לשוני לסטודנטים ולסגל המדגיש כי הקמפוס יישאר בית בטוח לכולם.', badge: 'אקדמיה' }
+                ]
+            },
+            {
+                date: '20 בדצמבר 2026',
+                items: [
+                    { org: 'עיתון הארץ (מדור חינוך)', desc: 'פרסום כתבה בנושא האירועים והתגובות במערכת החינוך.', badge: 'תקשורת' }
+                ]
+            },
+            {
+                date: '21 בדצמבר 2026',
+                items: [
+                    { org: 'המרכז הרפואי שיבא (17:30)', desc: 'קיום כינוס חירום של ראשי מערכת הבריאות והאקדמיה למען החיים המשותפים.', badge: 'בריאות' },
+                    { org: 'ההסתדרות הרפואית בישראל (הר"י)', desc: 'הפצת מכתב 072-2026 וציוץ של פרופ\' ציון חגי המודיעים על עצרות מחאה ותמיכה.', badge: 'בריאות' },
+                    { org: 'ארגון המורים העל-יסודיים', desc: 'איגרת אישית של יו"ר הארגון רן ארז נגד אלימות ופגיעה במיעוטים.', badge: 'חינוך' }
+                ]
+            },
+            {
+                date: '23 בדצמבר 2026 (עתידי)',
+                highlight: true,
+                items: [
+                    { org: 'ההסתדרות הרפואית בישראל (12:00–13:00)', desc: 'עצירת עבודה לשעה וקיום עצרות מחאה ותמיכה בבתי החולים ובמרפאות הקהילה (ובקפלן).', badge: 'בריאות' }
+                ]
+            }
+        ];
+
+        // State
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // DOM Elements
+        const cardsView = document.getElementById('cardsView');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const tabCards = document.getElementById('tabCards');
+        const tabTimeline = document.getElementById('tabTimeline');
+        const timelineView = document.getElementById('timelineView');
+        const timelineContainer = document.getElementById('timelineContainer');
+        const detailModal = document.getElementById('detailModal');
+        const modalContent = document.getElementById('modalContent');
+
+        // רינדור כרטיסיות
+        function renderCards() {
+            const filtered = organizationsData.filter(org => {
+                const matchesCategory = currentCategory === 'all' || org.category === currentCategory;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = !q ||
+                    org.name.toLowerCase().includes(q) ||
+                    org.summary.toLowerCase().includes(q) ||
+                    org.quote.toLowerCase().includes(q) ||
+                    org.categoryLabel.toLowerCase().includes(q) ||
+                    org.signers.toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                cardsView.innerHTML = '';
+                cardsView.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            cardsView.classList.remove('hidden');
+
+            cardsView.innerHTML = filtered.map(org => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between overflow-hidden group">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${org.categoryBadgeClass}">
+                                ${org.categoryLabel}
+                            </span>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${org.statusClass}">
+                                ${org.status}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors leading-snug">
+                            ${org.name}
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            ${org.date}
+                        </p>
+
+                        <p class="text-sm text-slate-600 mt-4 leading-relaxed">
+                            ${org.summary}
+                        </p>
+
+                        <blockquote class="mt-4 pr-3 border-r-2 border-indigo-400 text-xs sm:text-sm font-medium text-slate-700 italic bg-slate-50/80 py-2 pl-2 rounded-l-lg">
+                            "${org.quote}"
+                        </blockquote>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button onclick="openModal('${org.id}')" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors">
+                            <span>פרטים מלאים</span>
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        ${org.link ? `
+                            <a href="${org.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-500 hover:text-slate-800 flex items-center gap-1">
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                מקור
+                            </a>
+                        ` : ''}
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // רינדור ציר זמן
+        function renderTimeline() {
+            timelineContainer.innerHTML = timelineData.map(group => `
+                <div class="relative pr-6 sm:pr-8">
+                    <span class="w-4 h-4 rounded-full ${group.highlight ? 'bg-amber-500 ring-4 ring-amber-100' : 'bg-indigo-600 ring-4 ring-indigo-50'} absolute -right-[9px] top-1"></span>
+                    <div class="mb-3">
+                        <span class="text-sm font-extrabold ${group.highlight ? 'text-amber-700 bg-amber-50 border border-amber-200' : 'text-indigo-700 bg-indigo-50'} px-3 py-1 rounded-full">
+                            ${group.date}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                        ${group.items.map(item => `
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 transition-colors">
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <h4 class="font-bold text-slate-900 text-sm">${item.org}</h4>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 shrink-0">${item.badge}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // פתיחת חלונית פרטים
+        window.openModal = function(id) {
+            const org = organizationsData.find(o => o.id === id);
+            if (!org) return;
+
+            modalContent.innerHTML = `
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <span class="text-xs font-bold px-3 py-1 rounded-lg border ${org.categoryBadgeClass}">${org.categoryLabel}</span>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full ${org.statusClass}">${org.status}</span>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900 leading-tight mb-2">${org.name}</h2>
+                <p class="text-sm text-slate-500 flex items-center gap-1.5 mb-6">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    תאריך המסמך/פרסום: ${org.date}
+                </p>
+
+                <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5 mb-6">
+                    <div class="text-xs font-bold text-indigo-600 mb-1">ציטוט מרכזי</div>
+                    <p class="text-base font-semibold text-slate-800 leading-relaxed">"${org.quote}"</p>
+                </div>
+
+                <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-1">תקציר ההצהרה</h4>
+                        <p>${org.summary}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 mb-1">פרטים נוספים והנחיות</h4>
+                        <p>${org.details}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                            <span class="text-xs text-slate-400 block mb-0.5">חתומים על המסמך</span>
+                            <span class="font-semibold text-slate-800">${org.signers}</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70">
+                            <span class="text-xs text-slate-400 block mb-0.5">סוג החומר שצורף</span>
+                            <span class="font-semibold text-slate-800">${org.documentInfo}</span>
+                        </div>
+                    </div>
+                </div>
+
+                ${org.link ? `
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex justify-end">
+                        <a href="${org.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition-colors">
+                            <span>${org.linkLabel || 'צפייה במקור'}</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                ` : ''}
+            `;
+
+            detailModal.classList.remove('hidden');
+            detailModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        };
+
+        // סגירת חלונית
+        window.closeModal = function() {
+            detailModal.classList.add('hidden');
+            detailModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        };
+
+        // סגירה בלחיצה על הרקע
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeModal();
+        });
+
+        // איפוס סינונים
+        window.resetFilters = function() {
+            currentCategory = 'all';
+            searchQuery = '';
+            searchInput.value = '';
+            filterBtns.forEach(btn => {
+                if (btn.dataset.category === 'all') {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                }
+            });
+            renderCards();
+        };
+
+        // האזנה לכפתורי קטגוריות
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentCategory = btn.dataset.category;
+                filterBtns.forEach(b => {
+                    b.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                });
+                btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm';
+                // אם אנחנו בטיימליין, נחזור לתצוגת כרטיסיות כשלוחצים על קטגוריה
+                if (!timelineView.classList.contains('hidden')) {
+                    switchTab('cards');
+                }
+                renderCards();
+            });
+        });
+
+        // האזנה לחיפוש
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            if (!timelineView.classList.contains('hidden')) {
+                switchTab('cards');
+            }
+            renderCards();
+        });
+
+        // החלפת תצוגות (כרטיסיות / ציר זמן)
+        function switchTab(tab) {
+            if (tab === 'cards') {
+                cardsView.classList.remove('hidden');
+                timelineView.classList.add('hidden');
+                tabCards.className = 'tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition-all';
+                tabTimeline.className = 'tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all';
+            } else {
+                cardsView.classList.add('hidden');
+                emptyState.classList.add('hidden');
+                timelineView.classList.remove('hidden');
+                tabTimeline.className = 'tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition-all';
+                tabCards.className = 'tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all';
+            }
+        }
+
+        tabCards.addEventListener('click', () => {
+            switchTab('cards');
+            renderCards();
+        });
+        tabTimeline.addEventListener('click', () => switchTab('timeline'));
+
+        // אתחול הדשבורד
+        document.getElementById('statTotalOrgs').textContent = organizationsData.length;
+        renderCards();
+        renderTimeline();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
