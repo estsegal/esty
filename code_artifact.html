@@ -92,6 +92,43 @@
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
 
+        <!-- View Switcher & Category Filter Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <!-- Category Pills -->
+            <div class="flex flex-wrap items-center gap-2" id="categoryFilters">
+                <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm">
+                    הכל
+                </button>
+                <button data-category="health" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🏥 מערכת הבריאות
+                </button>
+                <button data-category="local" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🏛️ שלטון מקומי ואזורי
+                </button>
+                <button data-category="education" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🎓 חינוך ואקדמיה
+                </button>
+                <button data-category="business" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    💼 המגזר העסקי
+                </button>
+                <button data-category="society" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🤝 חברה אזרחית
+                </button>
+            </div>
+
+            <!-- View Tabs (Cards / Timeline) -->
+            <div class="bg-slate-200/70 p-1 rounded-xl inline-flex shrink-0 self-start lg:self-auto">
+                <button id="tabCards" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    כרטיסיות
+                </button>
+                <button id="tabTimeline" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="git-commit-vertical" class="w-4 h-4"></i>
+                    ציר זמן
+                </button>
+            </div>
+        </div>
+
         <!-- Hero / Summary Stats Banner -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-center gap-4 hover:shadow-md transition-shadow">
@@ -129,48 +166,11 @@
                     <i data-lucide="link" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <div class="text-2xl font-extrabold text-slate-900">4</div>
+                    <div class="text-2xl font-extrabold text-slate-900">22</div>
                     <div class="text-xs sm:text-sm text-slate-500 font-medium">קישורים ומקורות חיצוניים</div>
                 </div>
             </div>
         </section>
-
-        <!-- View Switcher & Category Filter Bar -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-            <!-- Category Pills -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 md:pb-0" id="categoryFilters">
-                <button data-category="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-900 text-white shadow-sm">
-                    הכל
-                </button>
-                <button data-category="health" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    🏥 מערכת הבריאות
-                </button>
-                <button data-category="local" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    🏛️ שלטון מקומי ואזורי
-                </button>
-                <button data-category="education" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    🎓 חינוך ואקדמיה
-                </button>
-                <button data-category="business" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    💼 המגזר העסקי
-                </button>
-                <button data-category="society" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
-                    🌿 חברה וסביבה
-                </button>
-            </div>
-
-            <!-- View Tabs (Cards / Timeline) -->
-            <div class="bg-slate-200/70 p-1 rounded-xl inline-flex shrink-0 self-start md:self-auto">
-                <button id="tabCards" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-slate-900 shadow-sm flex items-center gap-1.5 transition-all">
-                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                    כרטיסיות
-                </button>
-                <button id="tabTimeline" class="tab-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition-all">
-                    <i data-lucide="git-commit-vertical" class="w-4 h-4"></i>
-                    ציר זמן
-                </button>
-            </div>
-        </div>
 
         <!-- VIEW 1: Organizations Cards Grid -->
         <section id="cardsView" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
@@ -256,6 +256,204 @@
                         <p class="text-xs text-slate-300 mt-1">כתבה מיום 20.12.2026 (קישור מתנה)</p>
                     </div>
                 </a>
+
+                <a href="https://www.facebook.com/share/v/1HDAFeFgm2/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">סרטון / פוסט הורים</h3>
+                        <p class="text-xs text-slate-300 mt-1">קריאת נציגי הנהגות הורים נגד גזענות</p>
+                    </div>
+                </a>
+
+                <a href="https://x.com/roeylevi80/status/2134651711822115253" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300">X (טוויטר)</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">רועי לוי (@roeylevi80)</h3>
+                        <p class="text-xs text-slate-300 mt-1">ראש עיריית נשר וסגן יו״ר מרכז השלטון המקומי</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1aLGYGcB2F/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">הארגון הישראלי לרפואה וטרינרית</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (מערכת הבריאות)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1AS6gkfRHo/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">מרכז רפואי פלימן</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (מערכת הבריאות)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1DneeJydhd/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">קיבוץ גניגר</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (שלטון מקומי ואזורי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1RGAjFVdp4/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">בי״ח כרמל</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (מערכת הבריאות)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1A8YkBAqdA/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">מלונות פתאל</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (המגזר העסקי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/19GvgYikGM/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">בנק הפועלים</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (המגזר העסקי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/18PzusFSMh/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">תנובה</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (המגזר העסקי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1E3LeDMbSs/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">פרופ׳ מירב בן נתן</h3>
+                        <p class="text-xs text-slate-300 mt-1">מנהלת בית ספר אקדמי לאחיות (מערכת הבריאות)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1HPCGUTVtn/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">מלונות ישרוטל</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (המגזר העסקי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1JwqEorzD8/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">בי״ח איכילוב</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (מערכת הבריאות)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1JRNsvRWJD/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">ארגון סיוע לפליטים א.ס.ף</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (חברה וסביבה)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1XQJc1aHPJ/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">משרד התרבות</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (חברה וסביבה)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/1EEPAsiBJe/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">עיריית הרצליה</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט הצטרפות למאבק בגזענות (שלטון מקומי ואזורי)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/v/1DvdaHw4Vk/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">נשים עושות שלום</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט/סרטון הצטרפות למאבק בגזענות (חברה וסביבה)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/r/1HQhEZiUNU/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">מרכזים לצדק חברתי</h3>
+                        <p class="text-xs text-slate-300 mt-1">ריל/פוסט הצטרפות למאבק בגזענות (חברה וסביבה)</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/p/151fg1ouKC6/" target="_blank" rel="noopener noreferrer" class="group bg-white/10 hover:bg-white/15 border border-white/10 rounded-2xl p-4 transition-all flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">פייסבוק</span>
+                        <i data-lucide="arrow-up-left" class="w-4 h-4 text-slate-400 group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm">בי״ח שיבא</h3>
+                        <p class="text-xs text-slate-300 mt-1">פוסט רשמי בנושא המאבק בגזענות (מערכת הבריאות)</p>
+                    </div>
+                </a>
             </div>
         </section>
 
@@ -317,7 +515,260 @@
                 signers: 'הנהלת המרכז הרפואי שיבא',
                 documentInfo: 'כרזת הזמנה לכינוס חירום',
                 details: 'השותפות בין יהודים לערבים היא חלק בלתי נפרד ממורשתו של שיבא, מזהותו ומעשייתו היומיומית. הכינוס נערך במטרה להשמיע קול ברור ובלתי מתפשר נגד הגזענות ולחזק את הערבות ההדדית והאמון בחברה הישראלית.',
-                link: null
+                link: 'https://www.facebook.com/share/p/151fg1ouKC6/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'fliman_medical',
+                name: 'מרכז רפואי פלימן',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של המרכז הרפואי פלימן לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי במערכת הבריאות.',
+                signers: 'הנהלת וצוות המרכז הרפואי פלימן',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'מרכז רפואי פלימן הצטרף למאגר הגופים והארגונים במערכת הבריאות המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1AS6gkfRHo/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'kibbutz_ginegar',
+                name: 'קיבוץ גניגר',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'הצטרפות של קיבוץ גניגר לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען חיים משותפים.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען שכנות טובה, כבוד הדדי וחיים משותפים.',
+                signers: 'קיבוץ גניגר',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'קיבוץ גניגר הצטרף למאגר היישובים והגופים המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1DneeJydhd/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'carmel_hospital',
+                name: 'בי״ח כרמל',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של המרכז הרפואי כרמל לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי במערכת הבריאות.',
+                signers: 'הנהלת וצוות בי״ח כרמל',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'בי״ח כרמל הצטרף למאגר הגופים והארגונים במערכת הבריאות המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1RGAjFVdp4/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'fattal_hotels',
+                name: 'מלונות פתאל',
+                category: 'business',
+                categoryLabel: 'המגזר העסקי',
+                categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'הצטרפות של רשת מלונות פתאל לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען שותפות וכבוד הדדי.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען סובלנות, שוויון וחיים משותפים.',
+                signers: 'רשת מלונות פתאל',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'רשת מלונות פתאל הצטרפה למאגר החברות והארגונים במגזר העסקי המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1A8YkBAqdA/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'bank_hapoalim',
+                name: 'בנק הפועלים',
+                category: 'business',
+                categoryLabel: 'המגזר העסקי',
+                categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'הצטרפות של בנק הפועלים לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען שותפות וכבוד הדדי.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען סובלנות, שוויון וחיים משותפים.',
+                signers: 'בנק הפועלים',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'בנק הפועלים הצטרף למאגר החברות והארגונים במגזר העסקי המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/19GvgYikGM/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'tnuva',
+                name: 'תנובה',
+                category: 'business',
+                categoryLabel: 'המגזר העסקי',
+                categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'הצטרפות של קבוצת תנובה לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען שותפות וכבוד הדדי.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען סובלנות, שוויון וחיים משותפים.',
+                signers: 'קבוצת תנובה',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'תנובה הצטרפה למאגר החברות והארגונים במגזר העסקי המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/18PzusFSMh/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'merav_ben_natan',
+                name: 'פרופ׳ מירב בן נתן — מנהלת בית ספר אקדמי לאחיות',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של פרופ׳ מירב בן נתן, מנהלת בית ספר אקדמי לאחיות, לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי במערכת הבריאות ובאקדמיה.',
+                signers: 'פרופ׳ מירב בן נתן, מנהלת בית ספר אקדמי לאחיות',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'פרופ׳ מירב בן נתן הצטרפה למאגר המובילים והגופים במערכת הבריאות המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1E3LeDMbSs/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'isrotel_hotels',
+                name: 'מלונות ישרוטל',
+                category: 'business',
+                categoryLabel: 'המגזר העסקי',
+                categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-amber-100 text-amber-800',
+                summary: 'הצטרפות של רשת מלונות ישרוטל לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען שותפות וכבוד הדדי.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען סובלנות, שוויון וחיים משותפים.',
+                signers: 'רשת מלונות ישרוטל',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'רשת מלונות ישרוטל הצטרפה למאגר החברות והארגונים במגזר העסקי המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1HPCGUTVtn/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'ichilov_hospital',
+                name: 'בי״ח איכילוב',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של המרכז הרפואי ת״א ע״ש סוראסקי (איכילוב) לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי במערכת הבריאות.',
+                signers: 'הנהלת וצוות בי״ח איכילוב',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'בי״ח איכילוב הצטרף למאגר הגופים והארגונים במערכת הבריאות המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1JwqEorzD8/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'assaf_refugees',
+                name: 'ארגון סיוע לפליטים א.ס.ף',
+                category: 'society',
+                categoryLabel: 'חברה אזרחית',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של ארגון סיוע לפליטים א.ס.ף לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען זכויות אדם, שוויון וחיים משותפים.',
+                signers: 'ארגון סיוע לפליטים א.ס.ף',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'ארגון סיוע לפליטים א.ס.ף הצטרף למאגר ארגוני החברה האזרחית המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1JRNsvRWJD/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'ministry_of_culture',
+                name: 'משרד התרבות',
+                category: 'society',
+                categoryLabel: 'חברה אזרחית',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של משרד התרבות לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען סובלנות וחיים משותפים.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען תרבות של כבוד הדדי וחיים משותפים.',
+                signers: 'משרד התרבות',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'משרד התרבות הצטרף למאגר הגופים המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1XQJc1aHPJ/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'herzliya_municipality',
+                name: 'עיריית הרצליה',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'הצטרפות של עיריית הרצליה לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען ביטחון ושוויון לכלל התושבים.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען שכנות טובה, כבוד הדדי וחיים משותפים.',
+                signers: 'עיריית הרצליה',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'עיריית הרצליה הצטרפה למאגר הרשויות המקומיות והגופים המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1EEPAsiBJe/',
+                linkLabel: 'לפוסט בפייסבוק'
+            },
+            {
+                id: 'women_wage_peace',
+                name: 'נשים עושות שלום',
+                category: 'society',
+                categoryLabel: 'חברה אזרחית',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של תנועת נשים עושות שלום לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען חיים משותפים וביטחון לכל.',
+                quote: 'עומדות יחד נגד הגזענות והאלימות ולמען שלום, שוויון וחיים משותפים.',
+                signers: 'נשים עושות שלום',
+                documentInfo: 'פוסט/סרטון בפייסבוק',
+                details: 'תנועת נשים עושות שלום הצטרפה למאגר ארגוני החברה האזרחית המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/v/1DvdaHw4Vk/',
+                linkLabel: 'לפוסט/סרטון בפייסבוק'
+            },
+            {
+                id: 'centers_for_social_justice',
+                name: 'מרכזים לצדק חברתי',
+                category: 'society',
+                categoryLabel: 'חברה אזרחית',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של מרכזים לצדק חברתי לעמדה הברורה נגד גזענות, הסתה ואלימות ולמען סולידריות וחברה שוויונית.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען צדק חברתי, סולידריות וחיים משותפים.',
+                signers: 'מרכזים לצדק חברתי',
+                documentInfo: 'ריל/פוסט בפייסבוק',
+                details: 'מרכזים לצדק חברתי הצטרפו למאגר ארגוני החברה האזרחית המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/r/1HQhEZiUNU/',
+                linkLabel: 'לפוסט בפייסבוק'
             },
             {
                 id: 'local_gov',
@@ -329,11 +780,11 @@
                 eventDate: null,
                 status: 'מכתב רשמי לדרג המדיני',
                 statusClass: 'bg-blue-100 text-blue-800',
-                summary: 'גינוי תקיף של אירועי האלימות והגזענות כלפי הציבור הערבי בישראל, ודרישה מראש הממשלה, השר לביטחון פנים ומפכ"ל המשטרה לפעולה נחושה ומיידית.',
-                quote: 'ראשי הרשויות המקומיות, יהודים וערבים כאחד, מחויבים לחיים משותפים, לכבוד הדדי ולביטחונם של כלל התושבים.',
-                signers: 'חיים ביבס (יו"ר מרכז השלטון המקומי), שי חג\'ג\' (יו"ר מרכז השלטון האזורי) ופורום ה-15',
-                documentInfo: 'מכתב סימוכין 363699 מיום 17.12.2026',
-                details: 'המכתב מוען לרה"מ חה"כ גדי איזנקוט, לשר לביטחון פנים חה"כ יאיר גולן ולמפכ"ל המשטרה רב ניצב דני לוי. הוא דורש ממשטרת ישראל לעצור את המעורבים, למצות עמם את הדין ולהשיב את הביטחון לתושבים.',
+                summary: 'גינוי תקיף של אירועי האלימות והגזענות כלפי הציבור הערבי בישראל. דרישה ממשטרת ישראל ומקבלי ההחלטות לפעול בנחישות, למצות את הדין ולהשיב את הביטחון לתושבים.',
+                quote: 'מול גזענות ואלימות חייבים להציב גבול ברור – ולפעול עכשיו, לפני שהמצב יידרדר לתוצאות שאיש לא יוכל לתקן.',
+                signers: 'חיים ביבס (יו״ר מרכז השלטון המקומי) ושי חג׳ג׳ (יו״ר מרכז השלטון האזורי)',
+                documentInfo: 'מכתב רשמי סימוכין 363699 מיום 17.12.2026',
+                details: 'המכתב ממוען לראש הממשלה גדי איזנקוט, לשר לביטחון פנים יאיר גולן ולמפכ״ל המשטרה רב ניצב דני לוי. בגרסה נוספת של המכתב מופיע גם לוגו פורום ה-15 (פורום הערים העצמאיות).',
                 link: null
             },
             {
@@ -346,46 +797,100 @@
                 eventDate: null,
                 status: 'גילוי דעת רשמי',
                 statusClass: 'bg-blue-100 text-blue-800',
-                summary: 'קריאה ברורה נגד גזענות, הסתה ואלימות. המועצה מדגישה את מחויבותה לשכנות טובה, כבוד הדדי ושוויון זכויות מלא.',
-                quote: 'גזענות, הסתה ואלימות הן קו אדום שאסור לעולם לחצותו. "וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ".',
+                summary: 'עמדה חד-משמעית המגנה גזענות, הסתה ואלימות כלפי האוכלוסייה הערבית בישראל ומדגישה כי אלו קו אדום שאסור לחצותו.',
+                quote: 'וְאָהַבְתָּ לְרֵעֲךָ כָּמוֹךָ — גם בימים של מחלוקת וקיטוב, גזענות, הסתה ואלימות הן קו אדום שאסור לעולם לחצותו.',
                 signers: 'שלומית שיחור רייכמן (ראשת המועצה) וחברות וחברי מליאת המועצה',
                 documentInfo: 'גילוי דעת רשמי מיום 17.12.2026',
-                details: 'עמק יזרעאל מהווה מודל לחיים משותפים הנשענים על שכנות טובה, כבוד הדדי ואמון בין קהילות יהודיות וערביות. השותפות ניכרת בקשרים בין הקהילות ובעבודה המשותפת של ראשי הרשויות באזור.',
+                details: 'עמק יזרעאל מהווה מודל לחיים משותפים הנשענים על שכנות טובה, כבוד הדדי ואמון בין קהילות יהודיות וערביות.',
                 link: null
+            },
+            {
+                id: 'ron_huldai',
+                name: 'רון חולדאי — עיריית תל אביב-יפו',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'התייחסות רשמית ברשת',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'התייחסות של ראש עיריית תל אביב-יפו, רון חולדאי, למאבק בגזענות ובאלימות.',
+                quote: 'עמדה ברורה נגד גזענות ואלימות ולמען חיים משותפים בעיר ובמדינה.',
+                signers: 'רון חולדאי, ראש עיריית תל אביב-יפו',
+                documentInfo: 'ציוץ רשמי ברשת X (טוויטר)',
+                details: 'התייחסות פומבית של ראש עיריית תל אביב-יפו המצטרפת לקריאת השלטון המקומי נגד גזענות, הסתה ואלימות.',
+                link: 'https://x.com/ron_huldai/status/2133614064177647665?s=48',
+                linkLabel: 'לציוץ ב-X'
+            },
+            {
+                id: 'roey_levi',
+                name: 'רועי לוי — עיריית נשר',
+                category: 'local',
+                categoryLabel: 'שלטון מקומי ואזורי',
+                categoryBadgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'התייחסות רשמית ברשת',
+                statusClass: 'bg-blue-100 text-blue-800',
+                summary: 'התייחסות של ראש עיריית נשר וסגן יו״ר מרכז השלטון המקומי נגד גזענות ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי.',
+                signers: 'רועי לוי, ראש עיריית נשר וסגן יו״ר מרכז השלטון המקומי',
+                documentInfo: 'ציוץ רשמי ברשת X (טוויטר)',
+                details: 'קריאה פומבית של רועי לוי, ראש עיריית נשר וסגן יו״ר מרכז השלטון המקומי.',
+                link: 'https://x.com/roeylevi80/status/2134651711822115253',
+                linkLabel: 'לציוץ ב-X'
             },
             {
                 id: 'bar_ilan',
                 name: 'אוניברסיטת בר-אילן',
                 category: 'education',
                 categoryLabel: 'חינוך ואקדמיה',
-                categoryBadgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+                categoryBadgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
                 date: '17 בדצמבר 2026',
                 eventDate: null,
                 status: 'איגרת תלת-לשונית',
-                statusClass: 'bg-purple-100 text-purple-800',
-                summary: 'איגרת לסטודנטים ולסגל בעברית, ערבית ואנגלית המבהירה כי הקמפוס יישאר בית בטוח לכולם, יהודים וערבים כאחד.',
-                quote: 'כבוד האדם הוא ערך יסוד המחייב את כולנו, גם בעת מחלוקת: "חביב אדם שנברא בצלם" (אבות ג, יד).',
+                statusClass: 'bg-indigo-100 text-indigo-800',
+                summary: 'הזכות להביע עמדה ולמחות היא מיסודות הדמוקרטיה, אך אין מקום לגזענות, להסתה או לאלימות בשל לאום, דת או מוצא.',
+                quote: 'חביב אדם שנברא בצלם (אבות ג, יד). האוניברסיטה שלנו הייתה ותישאר בית בטוח לכל באיה, יהודים וערבים כאחד.',
                 signers: 'הנהלת אוניברסיטת בר-אילן',
-                documentInfo: 'מכתב רשמי מיום 17.12.2026 (עברית, ערבית, אנגלית)',
-                details: 'הנהלת האוניברסיטה מדגישה כי לצד זכות המחאה הדמוקרטית, אין ולא יכול להיות מקום לגזענות, הסתה או אלימות כלפי אדם בשל לאומו, דתו או מוצאו, והיא עומדת לרשות כל מי שחווה פחד, מצוקה או פגיעה.',
+                documentInfo: 'מכתב רשמי בעברית, ערבית ואנגלית מיום 17.12.2026',
+                details: 'הנהלת האוניברסיטה קוראת לכל הסטודנטים והסגל לגלות רגישות, אחריות וערבות הדדית, ולהוות דוגמה לחברה הישראלית גם בתקופות של מתח וקיטוב.',
                 link: null
             },
             {
-                id: 'teachers_union',
-                name: 'ארגון המורים (על-יסודי)',
+                id: 'teachers_org',
+                name: 'ארגון המורים בבתי הספר העל-יסודיים',
                 category: 'education',
                 categoryLabel: 'חינוך ואקדמיה',
-                categoryBadgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+                categoryBadgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
                 date: '21 בדצמבר 2026',
                 eventDate: null,
-                status: 'איגרת עדכון אישית',
-                statusClass: 'bg-purple-100 text-purple-800',
-                summary: 'התנגדות מוחלטת לכל אלימות, רדיפה וקיפוח כלפי אזרחים ערבים ומורים ערבים בבתי הספר. דרישה לעצור לאלתר פגיעה במיעוטים.',
-                quote: 'אדם הוא אדם. יש לנהוג לפי האמרה "מה ששנוא עליך אל תעשה לזולתך".',
-                signers: 'רן ארז, יו"ר ההנהלה',
-                documentInfo: 'פניה אישית - איגרת עדכון מיום 21.12.2026',
-                details: 'האיגרת מתייחסת להיסטוריה של רדיפת היהודים כמיעוט ומבהירה כי האוכלוסייה הערבית תורמת לכלכלה ולחברה כרופאים, אחיות, מורים ונהגים. ארגון המורים מאגד מורים יהודים, ערבים, דרוזים, צ\'רקסים ונוצרים ומחויב לשוויון מלא.',
+                status: 'איגרת אישית למורים',
+                statusClass: 'bg-indigo-100 text-indigo-800',
+                summary: 'התנגדות מוחלטת לכל אלימות, רדיפה וקיפוח כלפי אזרחים ערבים ומורים ערבים בבתי הספר. הארגון מאגד מורים יהודים, ערבים, דרוזים, צ׳רקסים ונוצרים.',
+                quote: 'מה ששנוא עליך אל תעשה לזולתך — צריך לעצור לאלתר תופעה זו של פגיעה במיעוטים ובשונים.',
+                signers: 'רן ארז, יו״ר הנהלת ארגון המורים',
+                documentInfo: 'איגרת עדכון אישית (16523/רא/ג) מיום 21.12.2026',
+                details: 'במכתב מצוין כי האוכלוסייה הערבית תורמת לכלכלה כרופאים, אחיות, מורים ונהגים, ואין כל סיבה שמצדיקה פגיעה בהם.',
                 link: null
+            },
+            {
+                id: 'parents_leadership',
+                name: 'כ־300 נציגי הנהגות הורים ומשמר החינוך הממלכתי',
+                category: 'education',
+                categoryLabel: 'חינוך ואקדמיה',
+                categoryBadgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                date: '22 בדצמבר 2026',
+                eventDate: null,
+                status: 'קריאה משותפת של הורים',
+                statusClass: 'bg-indigo-100 text-indigo-800',
+                summary: 'כ־300 נציגות ונציגי הנהגות הורים חתמו על קריאה משותפת לביעור הגזענות והאלימות במערכת החינוך ובקהילה.',
+                quote: 'אנחנו יכולים להיות חלוקים אידיאולוגית, גם באופן עמוק. אבל על גזענות ועל אלימות אסור לנהל משא ומתן.',
+                signers: 'כ־300 נציגי הנהגות הורים | איתמר קרמר, מנהל משמר החינוך הממלכתי',
+                documentInfo: 'הצהרה משותפת ודיווח ברשתות החברתיות',
+                details: 'ההתארגנות בולטת לנוכח שתיקתה של הנהגת ההורים הארצית, ועל רקע עימותים וקרעים בתוך הנהגות הורים ובקהילות. הקריאה מזמינה את כלל הנהגות ההורים להצטרף ולפעול יחד.',
+                link: 'https://www.facebook.com/share/v/1HDAFeFgm2/?mibextid=wwXIfr',
+                linkLabel: 'לסרטון בפייסבוק'
             },
             {
                 id: 'business_forum',
@@ -395,31 +900,67 @@
                 categoryBadgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
                 date: 'דצמבר 2026',
                 eventDate: null,
-                status: 'קמפיין ומודעה בעיתון',
+                status: 'מודעה כפולה בעיתונות',
                 statusClass: 'bg-amber-100 text-amber-800',
-                summary: 'מודעה כפולה בעיתונות עליה חתומות עשרות חברות מובילות במשק תחת הכותרת: "אנחנו במבחן לאומי!".',
-                quote: 'נדרשת מאיתנו דוגמה אישית, מתינות, שוויון ושותפות ללא הבדל דת, גזע או לאום.',
-                signers: 'עשרות חברות מובילות (Deloitte, PwC, KPMG, BDO, פוקס גרופ, צים, ביג, ועוד)',
-                documentInfo: 'צילום מודעה כפולה מהעיתון',
-                details: 'פורום העסקים של ישראל קורא לכלל המנהיגים והאזרחים לעמוד על קרקע מוצקה של שפיות, סובלנות ושוויון ולא לתת יד להסתה, גזענות ואלימות.',
+                summary: 'עשרות חברות וארגונים מובילים במשק הישראלי התאחדו תחת הכותרת "אנחנו במבחן לאומי!" וקראו לשוויון, מתינות ושותפות ללא הבדל דת, גזע או לאום.',
+                quote: 'אנחנו במבחן לאומי! בימים אלו נדרשת דוגמה אישית, מתינות, שוויון ושותפות — לא ניתן יד להסתה, גזענות ואלימות.',
+                signers: 'עשרות חברות בפורום העסקים (ביניהן: פוקס גרופ, Deloitte, PwC, KPMG, BDO, צים, הילנטק, ביג ועוד)',
+                documentInfo: 'צילום מודעה כפולה בעיתון',
+                details: 'המודעה הכפולה כוללת את הלוגואים של עשרות חברות מובילות מהמגזר העסקי בישראל המתייצבות נגד ההסתה והגזענות.',
                 link: null
             },
             {
                 id: 'spni',
                 name: 'החברה להגנת הטבע',
                 category: 'society',
-                categoryLabel: 'חברה וסביבה',
+                categoryLabel: 'חברה אזרחית',
                 categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                 date: 'דצמבר 2026',
                 eventDate: null,
-                status: 'קמפיין הסברה דו-לשוני',
+                status: 'קמפיין רשת דו-לשוני',
                 statusClass: 'bg-emerald-100 text-emerald-800',
-                summary: 'כרזת מחאה ותמיכה גרפית דו-לשונית המגנה גזענות ומקדמת ערכים של חיים משותפים.',
+                summary: 'מסר דו-לשוני ברור של החברה להגנת הטבע בעברית ובערבית נגד גזענות.',
                 quote: 'גזענות זה לא בטבע שלנו / العنصرية ليست من طبيعتنا',
                 signers: 'החברה להגנת הטבע',
-                documentInfo: 'כרזה גרפית רשמית (עברית וערבית)',
-                details: 'המסר הופץ במדיה החברתית על רקע ירוק המזוהה עם החברה להגנת הטבע, במטרה להביע עמדה ברורה וערכית נגד גזענות בחברה הישראלית.',
+                documentInfo: 'כרזה גרפית רשמית',
+                details: 'כרזה ירוקה עם סמל החברה להגנת הטבע ומסר ברור בשתי השפות נגד גזענות.',
                 link: null
+            },
+            {
+                id: 'workers4democracy',
+                name: 'עובדים ועובדות למען דמוקרטיה',
+                category: 'society',
+                categoryLabel: 'חברה אזרחית',
+                categoryBadgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'כרזת תמיכה בארגוני עובדים',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'קמפיין המחזק את ארגוני העובדים במאבק נגד הגזענות והאלימות, ומרכז ציטוטים של ראשי ארגוני עובדים מרכזיים במשק.',
+                quote: 'מחזקים את ארגוני העובדים במאבק נגד הגזענות והאלימות.',
+                signers: 'עובדים ועובדות למען דמוקרטיה (בציטוט פרופ׳ ציון חגי, אייל ידין, רן ארז ואיתי כהן)',
+                documentInfo: 'כרזה גרפית + אתר רשמי',
+                details: 'הכרזה מציגה ארבעה ציטוטים מרכזיים: פרופ׳ ציון חגי (יו״ר ההסתדרות הרפואית): "זה לא אקט של מחאה, זה אקט של פשיעה לאומנית"; אייל ידין (יו״ר איגוד עובדי התחבורה בהסתדרות): "אם זה לא יפסיק, בשום מקום לא יהיו אוטובוסים"; רן ארז (יו״ר ארגון המורים): "אנו מתנגדים לכל אלימות כלפי אזרחים ערבים... אנו נמצאים בדרך מסוכנת"; איתי כהן (ראש ענף התחבורה בכוח לעובדים): "לשני נהגים פתחו את הראש. על נהג בעפולה שלפו אקדח. למה מחכים?".',
+                link: 'https://workers4democracy.org',
+                linkLabel: 'לאתר הארגון'
+            },
+            {
+                id: 'vet_org',
+                name: 'הארגון הישראלי לרפואה וטרינרית',
+                category: 'health',
+                categoryLabel: 'מערכת הבריאות',
+                categoryBadgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
+                date: 'דצמבר 2026',
+                eventDate: null,
+                status: 'פוסט הצטרפות ותמיכה',
+                statusClass: 'bg-emerald-100 text-emerald-800',
+                summary: 'הצטרפות של הארגון הישראלי לרפואה וטרינרית לעמדה הברורה נגד גזענות, הסתה ואלימות.',
+                quote: 'עומדים יחד נגד הגזענות והאלימות ולמען חיים משותפים וכבוד הדדי.',
+                signers: 'הארגון הישראלי לרפואה וטרינרית',
+                documentInfo: 'פוסט רשמי בפייסבוק',
+                details: 'הארגון הישראלי לרפואה וטרינרית הצטרף למאגר הגופים במערכת הבריאות המביעים התנגדות לגזענות ולאלימות.',
+                link: 'https://www.facebook.com/share/p/1aLGYGcB2F/',
+                linkLabel: 'לפוסט בפייסבוק'
             }
         ];
 
@@ -445,6 +986,12 @@
                     { org: 'המרכז הרפואי שיבא (17:30)', desc: 'קיום כינוס חירום של ראשי מערכת הבריאות והאקדמיה למען החיים המשותפים.', badge: 'בריאות' },
                     { org: 'ההסתדרות הרפואית בישראל (הר"י)', desc: 'הפצת מכתב 072-2026 וציוץ של פרופ\' ציון חגי המודיעים על עצרות מחאה ותמיכה.', badge: 'בריאות' },
                     { org: 'ארגון המורים העל-יסודיים', desc: 'איגרת אישית של יו"ר הארגון רן ארז נגד אלימות ופגיעה במיעוטים.', badge: 'חינוך' }
+                ]
+            },
+            {
+                date: '22 בדצמבר 2026',
+                items: [
+                    { org: 'כ־300 נציגי הנהגות הורים ומשמר החינוך הממלכתי', desc: 'קריאה משותפת של מאות נציגי הורים לביעור הגזענות והאלימות במערכת החינוך ובקהילה.', badge: 'חינוך' }
                 ]
             },
             {
