@@ -95,7 +95,7 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-wei
 <div id="count" aria-live="polite"></div>
 </div>
 <div class="cards" id="cards"></div>
-<button id="more" type="button">להציג את כל הגופים</button>
+<button id="more" type="button">לכל המתייצבים נגד הגזענות</button>
 </div></section>
 
 <style>
@@ -140,7 +140,7 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-wei
 <section class="band add"><div class="in">
 <h2>מכירים גוף נוסף שהתייצב?</h2>
 <p class="sub">חברה, ארגון, רשות, בית ספר או קבוצת ספורט שיצאו נגד הגזענות ועדיין לא ברשימה. נבדוק את המידע ונוסיף.</p>
-<a id="send" target="_blank" rel="noopener">לשליחת מידע</a>
+<a id="send" target="_blank" rel="noopener">שלחו אלינו</a>
 </div></section>
 
 <style>
@@ -158,7 +158,7 @@ h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;font-wei
 
 <style>
 .cards a.two{margin-top:0;padding-top:0}
-@media(max-width:900px){.wall{row-gap:8px}.wall button{padding:3px 0}.wall button::before{top:3px}.wallnote,.steps p,.meta,#count,.cards a,.tag,.chips button{font-size:16px}.cards a,.fine a{min-height:32px;display:inline-flex;align-items:center}}
+@media(max-width:900px){.wall{row-gap:2px}.wall button{padding:1px 0}.wall button::before{top:1px}.wallnote,.steps p,.meta,#count,.cards a,.tag,.chips button{font-size:16px}.cards a,.fine a{min-height:32px;display:inline-flex;align-items:center}}
 @media(max-width:600px){.hero h1{font-size:clamp(26px,8.7vw,40px)}.hero .lead{font-size:20px}}
 </style>
 <style>
@@ -327,7 +327,8 @@ const src=(u,p,st)=>!u?'':u[1]?`<a${st} href="${E(u[1])}" target="_blank" rel="n
 const cardOf=x=>`<article><span class="tag ${x.a=='a'?'act':''}">${A[x.a]}</span><h3>${E(x.n)}</h3><span class="meta">${S[x.s]}</span>${x.t?`<p>${E(x.t)}</p>`:''}${x.q?`<q>${E(x.q)}</q>`:''}${x.by?`<span class="meta">${E(x.by)}</span>`:''}${src(x.u,'מקור','')}${src(x.u2,'עוד מקור',' class="two"')}</article>`;
 const draw=()=>{const q=$('q').value.trim().toLowerCase();
 const L=D.filter(x=>(!fs||x.s==fs)&&(!fa||x.a==fa)&&(!q||[x.n,x.t,x.q,S[x.s]].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.a=='a')-(a.a=='a'));
-const cut=!open&&!q&&!fs&&!fa&&L.length>12,V=cut?L.slice(0,12):L;
+const cols=getComputedStyle($('cards')).gridTemplateColumns.split(' ').length,top=cols>1?cols*2:4; // שתי שורות; בנייד 4 כרטיסים
+const cut=!open&&!q&&!fs&&!fa&&L.length>top,V=cut?L.slice(0,top):L;
 $('more').hidden=!cut;$('count').textContent=L.length?`מוצגים ${V.length} מתוך ${L.length}`:'לא נמצאו גופים. אפשר לנסות מילה אחרת או להסיר סינון.';
 $('cards').innerHTML=V.map(cardOf).join('');hold(cut)};
 $('q').oninput=draw;$('more').onclick=()=>{open=true;draw()};
@@ -340,7 +341,7 @@ let box=null;try{box=window.frameElement}catch(e){}
 if(framed)new ResizeObserver(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height);if(box)box.style.setProperty('height',h+'px','important');else tell({height:h})}).observe(document.body);
 
 const fit=()=>{const g=document.createRange();g.selectNodeContents($('n2').closest('.l'));document.querySelector('.hero .lead').style.width=Math.ceil(g.getBoundingClientRect().width)+'px'};
-addEventListener('resize',()=>{fit();if(!same&&!open)draw()});if(!same)$('secSub').textContent='מספר הגופים שתיעדנו בכל מגזר. לחיצה על מגזר פותחת את רשימת הגופים שלו.';document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);
+addEventListener('resize',()=>{fit();if(!open)draw()});if(!same)$('secSub').textContent='מספר הגופים שתיעדנו בכל מגזר. לחיצה על מגזר פותחת את רשימת הגופים שלו.';document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);
 
 const render=()=>{acts=D.filter(x=>x.a=='a').length;o1=od($('n1'),D.length);o2=od($('n2'),acts);if(!running)lit=Math.min(lit,D.length);
 wall();setLit(lit);pie();draw();fit();$('upd').textContent=UPD};
